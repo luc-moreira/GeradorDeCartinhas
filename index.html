@@ -231,7 +231,7 @@ $("ok").onclick=async()=>{
   const lib=$("lib").textContent;
   const html=modelo().replace("__DADOS__",()=>dados).replace("__LIB__",()=>lib);
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
-  a.download="carta-"+nome.replace(/[^\p{L}\p{N}]+/gu,"-")+".html";a.click();
+  a.download="cartinha-"+nome.replace(/[^\p{L}\p{N}]+/gu,"-")+".html";a.click();
   arquivo=new File([html],a.download,{type:"text/html"});$("enviar").hidden=false;
   $("st").textContent="Cartinha pronta! Salva como "+a.download;
  }catch(e){$("st").textContent="Erro: "+e.message}
