@@ -6,7 +6,7 @@ Escreva uma cartinha de ano novo que só abre na virada do ano.
 
 ## Como usar
 
-1. Escreva o nome e a carta.
+1. Escreva para quem é, de quem é (opcional) e a carta.
 2. Escolha o fuso horário da virada e a cor do envelope.
 3. Confira a prévia, baixe o arquivo e envie para a pessoa.
 
@@ -20,7 +20,7 @@ Tudo é executado localmente, no seu navegador. Ninguém tem acesso às suas car
 
 - A chave vem da [drand](https://drand.love), uma rede pública mantida por várias organizações independentes. O "praticamente impossível" depende de elas não se juntarem para burlar o sistema e de a criptografia usada não ser quebrada.
 - Para abrir a cartinha é preciso ter internet. Se a drand deixar de existir, a carta não poderá ser aberta, então guarde uma cópia do texto se ele for importante.
-- Só o texto da carta é criptografado. O nome do destinatário, a data de abertura e a cor não são.
+- Só o texto da carta é criptografado. Os nomes de quem envia e de quem recebe, a data de abertura e a cor não são.
 - Depois da virada, qualquer pessoa com o arquivo consegue ler a carta.
 
 ## Licença

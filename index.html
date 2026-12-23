@@ -31,6 +31,7 @@ button{font:inherit;font-weight:600;padding:11px;border-radius:10px;border:1px s
 <main>
 <div>
 <div class="campo"><label for="nome">Para quem é?</label><input id="nome" maxlength="80" placeholder="Ex.: Vó Lúcia" autocomplete="off"></div>
+<div class="campo"><label for="de">De:</label><input id="de" maxlength="60" placeholder="Seu nome (opcional)" autocomplete="off"></div>
 <div class="campo"><label for="texto">Sua cartinha</label><textarea id="texto" rows="10" placeholder="Comece com uma lembrança boa deste ano…"></textarea></div>
 <div class="campo"><label for="fuso">Fuso horário da virada</label><select id="fuso"></select><small id="quando"></small></div>
 <fieldset><legend>Cor do envelope</legend><div id="cores"><input id="cor" type="color" value="#e4c48a" aria-label="Escolher outra cor" title="Outra cor"></div></fieldset>
@@ -82,6 +83,9 @@ h1{font-size:9.5cqw}
 body{grid-template-columns:minmax(0,1fr);justify-items:center}
 #carta{overflow-wrap:anywhere}
 h1{width:100%;line-height:1;text-wrap:balance}
+#env{aspect-ratio:10/7.5}
+#de{width:100%;font-size:max(12px,4cqw);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#de:empty{display:none}
 body{align-content:center;gap:28px}
 #intro{display:none;color:#fff6dc;max-width:460px}
 #intro h2{font:700 clamp(2.6rem,11vw,3.8rem)/1.05 Tangerine,cursive;margin-bottom:22px;text-wrap:balance}
@@ -90,7 +94,7 @@ body{align-content:center;gap:28px}
 </style></head><body class="inicio">
 <div id="intro"><h2>Você recebeu uma cartinha de ano novo!</h2></div>
 <div id="env"><div id="aba"></div><div id="selo">2027</div>
-<div id="frente"><h1 id="para"></h1><div id="tempo"></div><p id="aviso">O selo só se rompe à meia-noite da virada.</p></div></div>
+<div id="frente"><h1 id="para"></h1><p id="de"></p><div id="tempo"></div><p id="aviso">O selo só se rompe à meia-noite da virada.</p></div></div>
 <article id="carta"></article>
 <a id="criar" href="https://luc-moreira.github.io/GeradorDeCartinhas/" target="_blank" rel="noopener">Criar suas próprias cartinhas</a>
 <script>__LIB__<\/script>
@@ -101,7 +105,7 @@ const HOSTS=["https://api.drand.sh","https://api2.drand.sh","https://api3.drand.
 async function busca(r){for(const h of HOSTS){try{const x=await fetch(`${h}/${INFO.hash}/public/${r}`,{cache:"no-store"});if(x.ok)return await x.json()}catch(e){}}throw Error("sem rede")}
 const rede={options:{disableBeaconVerification:true},chain:()=>({info:async()=>INFO}),get:busca,latest:()=>busca("latest")};
 const relogio=Date.now.bind(Date);let desvio=0;Date.now=()=>relogio()+desvio;
-const $=id=>document.getElementById(id);$("para").textContent="Para "+D.nome;$("selo").textContent=D.ano;
+const $=id=>document.getElementById(id);$("para").textContent="Para "+D.nome;$("selo").textContent=D.ano;$("de").textContent=D.de?"De: "+D.de:"";
 function ajusta(){const h=$("para"),w=$("env").clientWidth;if(!w)return;let s=9.5;do{h.style.fontSize=s+"cqw";s-=.25}while(s>3&&(h.offsetHeight>w*.115||h.scrollWidth>h.clientWidth))}
 ajusta();addEventListener("resize",ajusta);document.fonts.ready.then(ajusta);document.fonts.addEventListener("loadingdone",ajusta);
 function pinta(){const n=parseInt(D.cor.slice(1),16),claro=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255)>140;
@@ -128,7 +132,7 @@ if(D.previa){
  document.body.classList.remove("inicio");
  window.atualiza=(d,aba)=>{Object.assign(D,d);const c=aba==="carta";
   $("env").style.display=c?"none":"";$("carta").style.display=c?"block":"none";$("carta").textContent=D.texto;
-  $("para").textContent="Para "+D.nome;$("selo").textContent=D.ano;pinta();ajusta();contagem(D.abre-Date.now())};
+  $("para").textContent="Para "+D.nome;$("selo").textContent=D.ano;$("de").textContent=D.de?"De: "+D.de:"";pinta();ajusta();contagem(D.abre-Date.now())};
  setInterval(()=>contagem(D.abre-Date.now()),1000)
 }else{setTimeout(()=>{document.body.classList.remove("inicio");ajusta();tic()},3500);sincroniza().then(()=>{tic();setInterval(tic,200)});setInterval(sincroniza,60000)}
 <\/script></body></html>
@@ -200,16 +204,16 @@ function mostra(){
  $("quando").textContent="Abre à meia-noite da virada para "+ano+". No seu relógio: "+new Date(abre).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})+".";
  for(const b of document.querySelectorAll("#abas button"))b.setAttribute("aria-pressed",b.dataset.aba===aba);
  for(const b of document.querySelectorAll("#cores button"))b.setAttribute("aria-pressed",b.value===$("cor").value);
- $("previa").contentWindow.atualiza?.({nome:$("nome").value.trim()||"quem você ama",texto:$("texto").value||"Sua cartinha vai aparecer aqui.",cor:$("cor").value,abre,ano},aba)}
+ $("previa").contentWindow.atualiza?.({nome:$("nome").value.trim()||"quem você ama",de:$("de").value.trim(),texto:$("texto").value||"Sua cartinha vai aparecer aqui.",cor:$("cor").value,abre,ano},aba)}
 const mudou=()=>{$("enviar").hidden=true;$("st").textContent="";mostra()};
 for(const [v,n] of [["#e4c48a","Dourado"],["#c0394f","Vermelho"],["#e8a0b4","Rosa"],["#4f8a6b","Verde"],["#4a6fb5","Azul"]]){
  const b=document.createElement("button");b.type="button";b.value=v;b.style.background=v;b.title=n;b.setAttribute("aria-label",n);
  b.onclick=()=>{$("cor").value=v;aba="envelope";mudou()};$("cor").before(b)}
 document.addEventListener("input",mudou);
-for(const [id,a] of [["nome","envelope"],["texto","carta"],["fuso","envelope"],["cor","envelope"]])$(id).addEventListener("focus",()=>{aba=a;mostra()});
+for(const [id,a] of [["nome","envelope"],["de","envelope"],["texto","carta"],["fuso","envelope"],["cor","envelope"]])$(id).addEventListener("focus",()=>{aba=a;mostra()});
 for(const b of document.querySelectorAll("#abas button"))b.onclick=()=>{aba=b.dataset.aba;mostra()};
 $("previa").onload=mostra;
-$("previa").srcdoc=modelo().replace("__DADOS__",()=>seguro({previa:true,nome:"",texto:"",cor:"#e4c48a",abre:0,ano:""})).replace("__LIB__","");
+$("previa").srcdoc=modelo().replace("__DADOS__",()=>seguro({previa:true,nome:"",de:"",texto:"",cor:"#e4c48a",abre:0,ano:""})).replace("__LIB__","");
 $("enviar").onclick=async()=>{
  const d={files:[arquivo]};
  if(!navigator.canShare||!navigator.canShare(d)){$("st").textContent="Este navegador não compartilha o arquivo direto. Anexe "+arquivo.name+", que está nos downloads.";return}
@@ -223,7 +227,7 @@ $("ok").onclick=async()=>{
  try{
   const round=Math.ceil((abre/1000-15-INFO.genesis_time)/INFO.period)+1;
   const cifra=await TL.timelockEncrypt(round,Buffer.from(texto,"utf-8"),{chain:()=>({info:async()=>INFO})});
-  const dados=seguro({nome,abre,ano,cifra,cor:$("cor").value});
+  const dados=seguro({nome,de:$("de").value.trim(),abre,ano,cifra,cor:$("cor").value});
   const lib=$("lib").textContent;
   const html=modelo().replace("__DADOS__",()=>dados).replace("__LIB__",()=>lib);
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
