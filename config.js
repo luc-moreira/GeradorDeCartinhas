@@ -1,0 +1,1 @@
+const API="HTTPS://cartinhas.lucasantunes010607.workers.dev"
