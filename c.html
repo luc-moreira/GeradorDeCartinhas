@@ -97,7 +97,7 @@ $("baixar").onclick=()=>{
  a.download="cartinha-"+(D.nome.replace(/[^\p{L}\p{N}]+/gu,"-")||"ano-novo")+".html";a.click()};
 if(busca==="previa"){
  document.body.classList.remove("inicio");
- $("criar").onclick=e=>e.preventDefault();
+ $("criar").remove();
  window.atualiza=(d,aba)=>{Object.assign(D,d);const c=aba==="carta";
   $("env").style.display=c?"none":"";$("carta").style.display=c?"block":"none";$("carta").textContent=D.texto;
   preenche();pinta();ajusta();contagem(D.abre-Date.now())};
