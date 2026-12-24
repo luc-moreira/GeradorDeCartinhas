@@ -54,7 +54,6 @@ const FUSOS=[["America/Sao_Paulo","Brasil: Brasília"],["America/Noronha","Brasi
 const desvio=(t,tz)=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}).formatToParts(t).map(x=>[x.type,+x.value]));return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-Math.floor(t/1000)*1000};
 const virada=(tz=$("fuso").value)=>{if(tz==="teste")return{ano:2027,abre:Date.UTC(2026,11,24,1)};const ano=2027,g=Date.UTC(ano,0,1);return{ano,abre:g-desvio(g-desvio(g,tz),tz)}};
 for(const [tz,nome] of FUSOS){const {abre}=virada(tz),h=desvio(abre,tz)/36e5;$("fuso").add(new Option(`${nome} (UTC${h<0?"−":"+"}${Math.abs(h)})`,tz))}
-$("fuso").add(new Option("TESTE: 23/12 às 22h (Brasília)","teste")); // remover depois do teste
 function mostra(){
  const {ano,abre}=virada();
  $("quando").textContent=abre<=Date.now()?"Nesse fuso o ano já virou: a cartinha abre na hora.":"Abre à meia-noite da virada para "+ano+". No seu relógio: "+new Date(abre).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})+".";
