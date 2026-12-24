@@ -81,7 +81,7 @@ function tic(){
  if(!pronta)return carrega();
  const f=D.abre-agora();
  if(f>0)return contagem(f);
- if(D.texto!=null)revela();else{$("tempo").textContent="O encanto está se desfazendo…";carrega()}}
+ if(D.texto!=null){revela();fetch(API+"/cartas/"+encodeURIComponent(busca)+"/aberta",{method:"POST",keepalive:true}).catch(()=>{})}else{$("tempo").textContent="O encanto está se desfazendo…";carrega()}}
 for(let i=0;i<18;i++){const e=document.createElement("i");e.className="po";e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*7}s`;document.body.append(e)}
 // roda dentro do arquivo baixado: mesma abertura, sem servidor
 function reabre(){
