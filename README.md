@@ -2,6 +2,8 @@
 
 Escreva uma cartinha que só abre na virada para 2027. A criação encerra depois da virada no último fuso horário.
 
+Eu criei esse software para mandar cartinhas para os meus amigos, mas acabou ficando tão bonitinho que decidi liberar pra todo mundo que quiser fazer.
+
 **[Criar minha cartinha](https://luc-moreira.github.io/GeradorDeCartinhas/)**
 
 ## Como usar
