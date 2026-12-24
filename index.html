@@ -86,7 +86,7 @@ $("ok").onclick=async()=>{
   if(!r.ok)throw 0;
   const {id}=await r.json(),link=new URL("c.html?"+id,location.href).href;
   $("link").value=link;$("feito").hidden=false;$("st").textContent="Cartinha pronta!";
-  mensagem="Fiz uma cartinha de ano novo pra você! Abra aqui: "+link+"\n\nCrie as suas em: https://luc-moreira.github.io/GeradorDeCartinhas/";
+  mensagem="Fiz uma cartinha de ano novo pra você! Abra aqui: "+link;
   await compartilha();
  }catch(e){$("st").textContent="Não deu para criar o link. Confira a internet e tente de novo."}
  $("ok").disabled=false};
